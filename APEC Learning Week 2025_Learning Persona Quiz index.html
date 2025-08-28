@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>APEC Learning Week 2025 - Personality Test</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #FFFFFF;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .subheading {
+            color: #3B4496;
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+        
+        .main-heading {
+            color: #009FA0;
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+        }
+        
+        .quiz-container {
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .progress-container {
+            margin-bottom: 20px;
+        }
+        
+        .progress-bar {
+            height: 10px;
+            background-color: #e9ecef;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+        
+        .progress {
+            height: 100%;
+            background-color: #3B4496;
+            transition: width 0.3s ease;
+        }
+        
+        .question-count {
+            text-align: right;
+            font-size: 0.9rem;
+            color: #6c757d;
+            margin-bottom: 5px;
+        }
+        
+        .question {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #3B4496;
+        }
+        
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .option {
+            padding: 15px;
+            background-color: white;
+            border: 2px solid #dee2e6;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .option:hover {
+            border-color: #3B4496;
+            background-color: #f0f8ff;
+        }
+        
+        .result-container {
+            display: none;
+        }
+        
+        .result-card {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+        
+        .result-header {
+            padding: 15px 20px;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .result-content {
+            padding: 20px;
+            background-color: white;
+        }
+        
+        .result-message {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+        
+        .session-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+        
+        .session-table th, .session-table td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #dee2e6;
+        }
+        
+        .session-table th {
+            background-color: #f8f9fa;
+            font-weight: 600;
+        }
+        
+        .session-table tr:hover {
+            background-color: #f8f9fa;
+        }
+        
+        .register-btn {
+            padding: 8px 15px;
+            background-color: #3B4496;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 0.9rem;
+        }
+        
+        .register-btn:hover {
+            background-color: #2a327c;
+        }
+        
+        .action-btn {
+            padding: 12px 25px;
+            background-color: #3B4496;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            margin: 10px 5px;
+            display: inline-block;
+        }
+        
+        .action-btn:hover {
+            background-color: #2a327c;
+        }
+        
+        .secondary-btn {
+            background-color: #009FA0;
+        }
+        
+        .secondary-btn:hover {
+            background-color: #008081;
+        }
+        
+        .other-types {
+            display: none;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: #6c757d;
+            border-top: 1px solid #dee2e6;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+            
+            .main-heading {
+                font-size: 2rem;
+            }
+            
+            .question {
+                font-size: 1.1rem;
+            }
+            
+            .session-table {
+                display: block;
+                overflow-x: auto;
+            }
+            
+            .action-btn {
+                display: block;
+                width: 100%;
+                margin: 10px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="subheading">Excel Beyond Limit</div>
+            <h1 class="main-heading">APEC Learning Week 2025</h1>
+        </header>
+        
+        <div class="quiz-container" id="quiz-container">
+            <div class="progress-container">
+                <div class="question-count" id="question-count">Question 1 of 5</div>
+                <div class="progress-bar">
+                    <div class="progress" id="progress" style="width: 20%;"></div>
+                </div>
+            </div>
+            
+            <div class="question" id="question">When approaching a new project, your primary focus is on?</div>
+            
+            <div class="options" id="options">
+                <div class="option" data-type="Problem Solver">Practical solutions to the problem at hand</div>
+                <div class="option" data-type="Analytical Researcher">Accurate data and in-depth analysis</div>
+                <div class="option" data-type="Business Driver">Client impact and business growth opportunities</div>
+                <div class="option" data-type="Innovator">A creative and new perspective</div>
+                <div class="option" data-type="All-rounder">Not relevant to my role</div>
+            </div>
+        </div>
+        
+        <div class="result-container" id="result-container">
+            <!-- Result will be inserted here -->
+        </div>
+        
+        <footer>
+            © 2025 Ipsos
+        </footer>
+    </div>
+
+    <script>
+        // Quiz data
+        const questions = [
+            {
+                question: "When approaching a new project, your primary focus is on?",
+                options: [
+                    { text: "Practical solutions to the problem at hand", type: "Problem Solver" },
+                    { text: "Accurate data and in-depth analysis", type: "Analytical Researcher" },
+                    { text: "Client impact and business growth opportunities", type: "Business Driver" },
+                    { text: "A creative and new perspective", type: "Innovator" },
+                    { text: "Not relevant to my role", type: "All-rounder" }
+                ]
+            },
+            {
+                question: "Which role in teamwork feels most natural to you?",
+                options: [
+                    { text: "A leader who guides and motivates the team", type: "Business Driver" },
+                    { text: "A change-maker who drives new initiatives", type: "Innovator" },
+                    { text: "A fixer who solves problems and ensures execution", type: "Problem Solver" },
+                    { text: "An analyst who provides data-driven direction", type: "Analytical Researcher" }
+                ]
+            },
+            {
+                question: "When a deadline is near, how do you usually react?",
+                options: [
+                    { text: "Execute quickly and efficiently", type: "Problem Solver" },
+                    { text: "Double-check for accuracy until the last minute", type: "Analytical Researcher" },
+                    { text: "Distribute tasks and collaborate with colleagues", type: "All-rounder" },
+                    { text: "Prioritize tasks that will have the biggest impact", type: "Business Driver" }
+                ]
+            },
+            {
+                question: "For long-term growth, which direction excites you most?",
+                options: [
+                    { text: "Mastering new technologies like AI", type: "Innovator" },
+                    { text: "Driving market and client growth", type: "Business Driver" },
+                    { text: "Becoming an expert in data analysis and research", type: "Analytical Researcher" },
+                    { text: "Developing a balanced skill set across various areas", type: "All-rounder" }
+                ]
+            },
+            {
+                question: "What do you most want to gain from the APEC Learning Week?",
+                options: [
+                    { text: "Practical tools and skills for immediate use", type: "Problem Solver" },
+                    { text: "Advanced data analysis and interpretation skills", type: "Analytical Researcher" },
+                    { text: "Insights into new technologies and future trends", type: "Innovator" },
+                    { text: "Comprehensive skill enhancement to broaden capabilities", type: "All-rounder" }
+                ]
+            }
+        ];
+
+        // Result messages
+        const resultMessages = {
+            "Problem Solver": "You are a Practical Problem Solver! You thrive on finding effective solutions to challenges and optimizing processes. Your pragmatic approach helps teams execute efficiently and overcome obstacles. Skills in excel, PPT and data visualization will be a great asset for you.",
+            "Analytical Researcher": "You are an In-depth Analytical Researcher! You have a keen eye for detail and love diving deep into data to uncover meaningful insights. Your methodical approach ensures accuracy and rigor in everything you do. Advanced research design and data analysis will boost your expertise.",
+            "Business Driver": "You are a Growth-focused Business Driver! You have a natural talent for identifying opportunities and motivating teams toward success. Your strategic thinking and client-focused approach help drive business growth. Strengthening marketing strategy, client management, and branding will bring you success.",
+            "Innovator": "You are a Change-making Innovator! You're always looking toward the future and exploring new possibilities. Your creative thinking and adaptability help organizations stay ahead of the curve. Understanding AI collaboration and synthetic data will inspire you.",
+            "All-rounder": "You are a Versatile All-rounder! You have a diverse skill set that allows you to contribute meaningfully across different areas. Your balanced perspective and adaptability make you a valuable team member in various contexts. Enhancing leadership, data, and communication across the board will accelerate your growth."
+        };
+
+        // Session data
+        const sessions = {
+            "Why Marketing LEADS Matter": {
+                summary: "Learn how to break the one-and-done habit with the 3 Pillars for Commercial Activation & Marketing: the 'Who, What & So What'. Get hardworking hooks and tried & tested tips for effective follow-through.",
+                link: "https://events.teams.microsoft.com/event/ec89bc02-1572-4c94-93e4-79c50a999e03@1092197f-937b-439b-a403-93295587e186"
+            },
+            "Automated Excel Using Macro": {
+                summary: "Discover how non-technical users can automate tasks using simple VBA code. Learn to automate repetitive steps, clean data, and speed up reporting with support from Ipsos Facto.",
+                link: "https://events.teams.microsoft.com/event/50f09a78-a5cc-42b0-8345-0003e564f586@1092197f-937b-439b-a403-93295587e186"
+            },
+            "Smarter Together: AI/HI Collaboration": {
+                summary: "Explore how combining human cognition and AI intelligence leads to better outcomes in marketing, product design, and research. Learn how emotional intelligence, cultural fluency, and trust-building shape AI's success.",
+                link: "https://events.teams.microsoft.com/event/3cbdd726-9f16-47a9-a10b-08d7b8df0f7e@1092197f-937b-439b-a403-93295587e186"
+            },
+            "Data Visualization for Actionable Stories": {
+                summary: "Sharpen your data visualization skills across Excel, Power BI, and R. Learn essential design principles, chart selection strategies, and tool-specific tips to make visuals more impactful for dashboards and client-facing reports.",
+                link: "https://events.teams.microsoft.com/event/5af5f21c-c4ca-4b15-9bcb-84cd0405bdbf@1092197f-937b-439b-a403-93295587e186"
+            },
+            "Practical Guide for Engaging & Effective Research": {
+                summary: "Learn tips and tricks for making research more interesting and engaging, and how to design more effective questionnaires.",
+                link: "https://events.teams.microsoft.com/event/12b15243-4161-4f1c-b50e-47adfa5cfa97@1092197f-937b-439b-a403-93295587e186"
+            },
+            "Grow Faster, Further, Together": {
+                summary: "Identify growth opportunities and implement continuous improvement processes to help Ipsos achieve greater heights.",
+                link: "https://events.teams.microsoft.com/event/4c382abf-61bf-42fc-9840-7c074137e24f@1092197f-937b-439b-a403-93295587e186"
+            },
+            "Questionnaire Checks with AI": {
+                summary: "Learn how to use AI for checking questionnaires, testing length, and simulating respondent experience. Discover tips, tricks and tools for improving questionnaires and reducing admin work.",
+                link: "https://events.teams.microsoft.com/event/19a33976-b43c-43d9-a06a-8465e6b17817@1092197f-937b-439b-a403-93295587e186"
+            },
+            "Synthetic Data: Technical Module": {
+                summary: "A hands-on guide to amplifying existing data, filling critical gaps, and creating perfect testing environments without compromising privacy. Discover Data Boosting, Data Imputation, AI-powered Digital Twins, and Synthetic Panels.",
+                link: "https://events.teams.microsoft.com/event/a417b88f-d5d7-4128-9048-c6029251dbe8@1092197f-937b-439b-a403-93295587e186"
+            },
+            "Smarter Presentation with ChatPPT": {
+                summary: "Explore chatPPT, the AI-powered PowerPoint add-in that transforms how we analyze and present data-driven insights. Learn to extract chart data from slides, interpret content contextually, and ask questions like a chatbot.",
+                link: "https://events.teams.microsoft.com/event/5bbf9713-9a6b-48ec-96cd-8953ea13e7b3@1092197f-937b-439b-a403-93295587e186"
+            },
+            "Visualising to Win": {
+                summary: "Discover why creative design is important in deliverables, how it provides competitive edge, and get tips to improve your presentations.",
+                link: "https://events.teams.microsoft.com/event/f8c84a50-a7e2-4fad-9feb-31b89942f068@1092197f-937b-439b-a403-93295587e186"
+            },
+            "The Business of (Un)Real: Activating Synthetic Data for Growth": {
+                summary: "Learn what synthetic data is and isn't in simple terms. Discover how it's used today, how we offer it to clients, and why it matters. Get tips on discussing synthetic data with clients in ways that add value.",
+                link: "https://events.teams.microsoft.com/event/e8c378bf-c47c-4354-8260-8009c5bc1fc4@1092197f-937b-439b-a403-93295587e186"
+            },
+            "Being more commercial: A catalyst to achieving growth": {
+                summary: "Discover practical ways to achieve incremental growth. Explore how Client First principles and Business development toolkits can ignite our 'Action Now' plan, making growth happen for everyone.",
+                link: "https://events.teams.microsoft.com/event/450bdffe-7efe-498a-8974-5abda4ee3d7a@1092197f-937b-439b-a403-93295587e186"
+            },
+            "Rock Your Profile: Elevate Your Professional Brand on LinkedIn": {
+                summary: "Learn to craft a compelling LinkedIn profile that reflects your unique strengths and career story. Explore best practices for optimizing each section and using LinkedIn for networking, thought leadership, and career growth.",
+                link: "https://events.teams.microsoft.com/event/863ac35e-406a-4a63-aee2-57342087687f@1092197f-937b-439b-a403-93295587e186"
+            },
+            "Data Analytics using SPSS": {
+                summary: "A hands-on SPSS workshop covering the data environment and key analytical techniques. Get practical experience with T-Tests, Correlations, CHAID, Regression and more, focusing on application and interpretation.",
+                link: "https://events.teams.microsoft.com/event/5c805cfd-9c37-4753-989e-ffb0efadc786@1092197f-937b-439b-a403-93295587e186"
+            }
+        };
+
+        // Session recommendations for each personality type
+        const sessionRecommendations = {
+            "Problem Solver": [
+                "Automated Excel Using Macro",
+                "Data Visualization for Actionable Stories",
+                "Smarter Presentation with ChatPPT",
+                "Questionnaire Checks with AI"
+            ],
+            "Analytical Researcher": [
+                "Practical Guide for Engaging & Effective Research",
+                "Data Analytics using SPSS",
+                "Questionnaire Checks with AI",
+                "Smarter Together: AI/HI Collaboration"
+            ],
+            "Business Driver": [
+                "Why Marketing LEADS Matter",
+                "Being more commercial: A catalyst to achieving growth",
+                "Grow Faster, Further, Together",
+                "Rock Your Profile: Elevate Your Professional Brand on LinkedIn"
+            ],
+            "Innovator": [
+                "Smarter Together: AI/HI Collaboration",
+                "Visualising to Win",
+                "The Business of (Un)Real: Activating Synthetic Data for Growth",
+                "Questionnaire Checks with AI"
+            ],
+            "All-rounder": [
+                "Smarter Together: AI/HI Collaboration",
+                "Data Visualization for Actionable Stories",
+                "Why Marketing LEADS Matter",
+                "Rock Your Profile: Elevate Your Professional Brand on LinkedIn"
+            ]
+        };
+
+        // Color and emoji mapping
+        const typeStyles = {
+            "Problem Solver": { color: "#3B4496", emoji: "📊" },
+            "Analytical Researcher": { color: "#009FA0", emoji: "🔍" },
+            "Business Driver": { color: "#FFD43B", emoji: "🚀" },
+            "Innovator": { color: "#7C3AED", emoji: "💡" },
+            "All-rounder": { color: "#374151", emoji: "🌐" }
+        };
+
+        // Quiz state
+        let currentQuestion = 0;
+        const answers = {
+            "Problem Solver": 0,
+            "Analytical Researcher": 0,
+            "Business Driver": 0,
+            "Innovator": 0,
+            "All-rounder": 0
+        };
+
+        // DOM elements
+        const quizContainer = document.getElementById('quiz-container');
+        const resultContainer = document.getElementById('result-container');
+        const questionElement = document.getElementById('question');
+        const optionsElement = document.getElementById('options');
+        const questionCountElement = document.getElementById('question-count');
+        const progressElement = document.getElementById('progress');
+
+        // Initialize quiz
+        function loadQuestion() {
+            const question = questions[currentQuestion];
+            questionElement.textContent = question.question;
+            questionCountElement.textContent = `Question ${currentQuestion + 1} of ${questions.length}`;
+            progressElement.style.width = `${((currentQuestion + 1) / questions.length) * 100}%`;
+            
+            optionsElement.innerHTML = '';
+            question.options.forEach(option => {
+                const optionElement = document.createElement('div');
+                optionElement.className = 'option';
+                optionElement.textContent = option.text;
+                optionElement.dataset.type = option.type;
+                optionElement.addEventListener('click', selectOption);
+                optionsElement.appendChild(optionElement);
+            });
+        }
+
+        // Handle option selection
+        function selectOption(e) {
+            const selectedType = e.target.dataset.type;
+            answers[selectedType]++;
+            
+            if (currentQuestion < questions.length - 1) {
+                currentQuestion++;
+                loadQuestion();
+            } else {
+                showResult();
+            }
+        }
+
+        // Calculate and display result
+        function showResult() {
+            let maxCount = 0;
+            let resultType = "All-rounder"; // Default for ties
+            
+            // Find the type with the highest count
+            for (const type in answers) {
+                if (answers[type] > maxCount) {
+                    maxCount = answers[type];
+                    resultType = type;
+                } else if (answers[type] === maxCount) {
+                    // In case of tie, default to All-rounder
+                    resultType = "All-rounder";
+                }
+            }
+            
+            // Hide quiz and show result
+            quizContainer.style.display = 'none';
+            resultContainer.style.display = 'block';
+            
+            // Create result card
+            const style = typeStyles[resultType];
+            resultContainer.innerHTML = `
+                <div class="result-card">
+                    <div class="result-header" style="background-color: ${style.color}">
+                        ${style.emoji} ${resultType}
+                    </div>
+                    <div class="result-content">
+                        <div class="result-message">${resultMessages[resultType]}</div>
+                        <h3>Recommended Sessions:</h3>
+                        <table class="session-table">
+                            <thead>
+                                <tr>
+                                    <th>Session Title</th>
+                                    <th>Summary</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${sessionRecommendations[resultType].map(session => `
+                                    <tr>
+                                        <td>${session}</td>
+                                        <td>${sessions[session].summary}</td>
+                                        <td><a href="${sessions[session].link}" class="register-btn" target="_blank">Register</a></td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                        <button class="action-btn" id="explore-btn">Explore Other Types</button>
+                        <button class="action-btn secondary-btn" id="schedule-btn">Explore Learning Week Schedule</button>
+                        <button class="action-btn" id="restart-btn">Restart Quiz</button>
+                    </div>
+                </div>
+                <div class="other-types" id="other-types"></div>
+            `;
+            
+            // Add event listeners
+            document.getElementById('explore-btn').addEventListener('click', showOtherTypes);
+            document.getElementById('schedule-btn').addEventListener('click', () => {
+                window.open('https://intranet.ipsos.com/_/my/home/my-journey-at-ipsos/learning-development/apec-learning-week-2025/apec-learning-week-registration', '_blank');
+            });
+            document.getElementById('restart-btn').addEventListener('click', restartQuiz);
+        }
+
+        // Show other personality types
+        function showOtherTypes() {
+            const otherTypesContainer = document.getElementById('other-types');
+            otherTypesContainer.style.display = 'block';
+            document.getElementById('explore-btn').style.display = 'none';
+            
+            let otherTypesHTML = '';
+            
+            for (const type in typeStyles) {
+                if (type === Object.keys(answers).reduce((a, b) => answers[a] > answers[b] ? a : b)) continue;
+                
+                const style = typeStyles[type];
+                otherTypesHTML += `
+                    <div class="result-card" style="margin-top: 30px;">
+                        <div class="result-header" style="background-color: ${style.color}">
+                            ${style.emoji} ${type}
+                        </div>
+                        <div class="result-content">
+                            <div class="result-message">${resultMessages[type]}</div>
+                            <h3>Recommended Sessions:</h3>
+                            <table class="session-table">
+                                <thead>
+                                    <tr>
+                                        <th>Session Title</th>
+                                        <th>Summary</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    ${sessionRecommendations[type].map(session => `
+                                        <tr>
+                                            <td>${session}</td>
+                                            <td>${sessions[session].summary}</td>
+                                            <td><a href="${sessions[session].link}" class="register-btn" target="_blank">Register</a></td>
+                                        </tr>
+                                    `).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                `;
+            }
+            
+            otherTypesContainer.innerHTML = otherTypesHTML;
+        }
+
+        // Restart the quiz
+        function restartQuiz() {
+            currentQuestion = 0;
+            for (const type in answers) {
+                answers[type] = 0;
+            }
+            
+            quizContainer.style.display = 'block';
+            resultContainer.style.display = 'none';
+            document.getElementById('other-types').innerHTML = '';
+            document.getElementById('other-types').style.display = 'none';
+            loadQuestion();
+        }
+
+        // Initialize the quiz
+        loadQuestion();
+    </script>
+</body>
+</html>
